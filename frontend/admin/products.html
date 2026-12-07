@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products &amp; Inventory | NovaMart Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="min-h-screen bg-slate-50 flex admin-auth-pending">
+  <aside id="admin-sidebar" class="hidden lg:flex w-64 bg-slate-950 text-white flex-col shrink-0 min-h-screen sticky top-0 h-screen"></aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <div id="admin-mobile-bar"></div>
+
+    <main id="admin-products-root" class="flex-1 p-5 sm:p-8 max-w-7xl w-full mx-auto space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Products &amp; Inventory</h1>
+          <p class="text-sm text-slate-500 mt-1">Manage catalog items, pricing, images, variants, and stock thresholds.</p>
+        </div>
+        <button type="button" id="adm-new-prod-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">+ Add Product</button>
+      </div>
+
+      <!-- Search -->
+      <div class="flex gap-3 max-w-md">
+        <input type="search" id="adm-prod-search" placeholder="Search by product name, SKU, brand..." class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm outline-none focus:border-indigo-500" />
+        <button type="button" id="adm-prod-search-btn" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">Search</button>
+      </div>
+
+      <!-- Products Table -->
+      <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="py-3 px-4">Product</th>
+                <th class="py-3 px-4">Price</th>
+                <th class="py-3 px-4">Stock</th>
+                <th class="py-3 px-4">Availability</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Inventory Quick Adjuster -->
+      <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="p-5 border-b border-slate-200">
+          <h2 class="text-lg font-bold text-slate-900">Inventory Stock Management</h2>
+          <p class="text-xs text-slate-500">Directly update stock quantities and low-stock alert thresholds.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="py-3 px-4">Product / Variant</th>
+                <th class="py-3 px-4">SKU</th>
+                <th class="py-3 px-4">Quantity</th>
+                <th class="py-3 px-4">Low-Stock Threshold</th>
+                <th class="py-3 px-4 text-right">Update</th>
+              </tr>
+            </thead>
+            <tbody id="adm-inventory-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit / Media / Variants Modal -->
+  <div id="prod-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <h2 id="prod-modal-title" class="text-xl font-bold text-slate-900">Add Product</h2>
+        <button type="button" id="prod-modal-close" class="text-2xl text-slate-400 hover:text-slate-700">&times;</button>
+      </div>
+
+      <form id="prod-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Product Name *</label>
+            <input type="text" id="prod-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">SKU *</label>
+            <input type="text" id="prod-sku" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
+            <select id="prod-category-id" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Brand</label>
+            <input type="text" id="prod-brand" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Price ($) *</label>
+            <input type="number" step="0.01" min="0" id="prod-price" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Discount Price ($)</label>
+            <input type="number" step="0.01" min="0" id="prod-discount" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Base Stock Qty</label>
+            <input type="number" min="0" id="prod-stock" value="20" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+
+        <div id="prod-initial-img-row">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Initial Primary Image URL (Optional)</label>
+          <input type="url" id="prod-initial-img" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Short Description</label>
+          <input type="text" id="prod-short-desc" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Description</label>
+          <textarea id="prod-desc" rows="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-4 text-xs font-medium text-slate-700">
+          <label class="flex items-center gap-2"><input type="checkbox" id="prod-active" checked /> Active</label>
+          <label class="flex items-center gap-2"><input type="checkbox" id="prod-featured" /> Featured</label>
+          <label class="flex items-center gap-2"><input type="checkbox" id="prod-trending" /> Trending</label>
+          <label class="flex items-center gap-2"><input type="checkbox" id="prod-bestseller" /> Best Seller</label>
+        </div>
+
+        <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Save Product</button>
+      </form>
+
+      <!-- Media & Variants Panel (for existing product) -->
+      <div id="prod-media-variants-panel" class="hidden pt-6 border-t border-slate-200 space-y-6">
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900">Product Gallery Images</h3>
+          <div id="prod-modal-images" class="grid grid-cols-4 sm:grid-cols-6 gap-3"></div>
+          <form id="prod-upload-img-form" class="flex flex-wrap items-center gap-3 bg-slate-50 p-3 rounded-xl">
+            <input type="file" id="prod-img-file" accept="image/*" class="text-xs" />
+            <input type="url" id="prod-img-url" placeholder="Or paste image URL..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg border border-slate-200 text-xs" />
+            <label class="text-xs flex items-center gap-1"><input type="checkbox" id="prod-img-primary" /> Primary</label>
+            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Upload</button>
+          </form>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900">Product Variants (Size / Color)</h3>
+          <div id="prod-modal-variants" class="space-y-2"></div>
+          <form id="prod-add-variant-form" class="grid grid-cols-2 sm:grid-cols-6 gap-2 bg-slate-50 p-3 rounded-xl">
+            <input type="text" id="var-sku" required placeholder="Variant SKU *" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+            <input type="text" id="var-size" placeholder="Size (M, 44mm)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+            <input type="text" id="var-color" placeholder="Color" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+            <input type="text" id="var-hex" placeholder="#000000" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+            <input type="number" id="var-stock" min="0" value="10" placeholder="Stock" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+            <button type="submit" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold">Add Variant</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

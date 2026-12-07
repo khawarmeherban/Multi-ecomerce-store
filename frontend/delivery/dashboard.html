@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Staff Dashboard — NovaMart Logistics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <header class="bg-slate-950 text-white px-6 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center">D</div>
+      <div>
+        <span class="font-extrabold text-base block leading-none">NovaMart Delivery</span>
+        <span class="text-[11px] text-amber-400">Field Agent Portal</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-xs">
+      <span id="del-agent-name" class="text-slate-300"></span>
+      <button id="del-logout-btn" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Assigned Deliveries &amp; COD Collection</h1>
+        <p class="text-sm text-slate-500 mt-1">Record pickup, confirm deliveries, collect COD cash, and submit cash handovers to NovaMart Finance.</p>
+      </div>
+      <button id="del-handover-btn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">Submit Cash Handover</button>
+    </div>
+
+    <div id="del-shipments-list" class="space-y-4"></div>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+      <h2 class="font-bold text-slate-900">My Cash Handover History</h2>
+      <div id="del-handovers-list" class="space-y-2 text-sm"></div>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/delivery.js"></script>
+</body>
+</html>

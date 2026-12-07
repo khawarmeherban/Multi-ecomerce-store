@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | NovaMart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="min-h-screen bg-slate-50 flex admin-auth-pending">
+  <aside id="admin-sidebar" class="hidden lg:flex w-64 bg-slate-950 text-white flex-col shrink-0 min-h-screen sticky top-0 h-screen"></aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <div id="admin-mobile-bar"></div>
+
+    <main id="admin-dashboard-root" class="flex-1 p-5 sm:p-8 max-w-7xl w-full mx-auto space-y-8">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Executive Overview &amp; Reports</h1>
+        <p class="text-sm text-slate-500 mt-1">Real-time store sales, orders, inventory alerts, and category revenue analytics.</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="nm-kpi-card nm-kpi-featured rounded-2xl border p-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-indigo-500">Total Sales</p>
+          <p id="kpi-sales" class="text-2xl font-extrabold text-slate-900 mt-2">$0.00</p>
+        </div>
+        <div class="nm-kpi-card bg-white rounded-2xl border border-slate-200 p-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Orders</p>
+          <p id="kpi-orders" class="text-2xl font-extrabold text-slate-900 mt-2">0</p>
+        </div>
+        <div class="nm-kpi-card bg-white rounded-2xl border border-slate-200 p-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Customers</p>
+          <p id="kpi-customers" class="text-2xl font-extrabold text-slate-900 mt-2">0</p>
+        </div>
+        <div class="nm-kpi-card bg-white rounded-2xl border border-slate-200 p-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Products</p>
+          <p id="kpi-products" class="text-2xl font-extrabold text-slate-900 mt-2">0</p>
+        </div>
+        <div class="nm-kpi-card bg-white rounded-2xl border border-slate-200 p-5 col-span-2 lg:col-span-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Avg. Order</p>
+          <p id="kpi-aov" class="text-2xl font-extrabold text-indigo-600 mt-2">$0.00</p>
+        </div>
+      </section>
+
+      <!-- 7-Day Sales Analytics -->
+      <section class="nm-surface-card bg-white rounded-2xl border border-slate-200 p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">7-Day Sales Analytics</h2>
+            <p class="text-xs text-slate-500">Daily revenue and order volume (hover any bar for details)</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold" role="tablist" aria-label="Chart metric">
+            <button type="button" id="chart-mode-revenue" class="px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm">Revenue ($)</button>
+            <button type="button" id="chart-mode-orders" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">Orders (#)</button>
+          </div>
+        </div>
+        <div id="dash-sales-chart" class="flex items-end gap-3 sm:gap-5 pt-4"></div>
+      </section>
+
+      <!-- Low Stock & Recent Orders -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-bold text-slate-900">Low-Stock Alerts</h2>
+            <a href="products.html" class="text-xs font-semibold text-indigo-600 hover:underline">Manage Inventory &rarr;</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="text-xs uppercase text-slate-400 border-b border-slate-200">
+                  <th class="pb-2 pr-3">Product</th>
+                  <th class="pb-2 pr-3">SKU</th>
+                  <th class="pb-2 text-right">Stock</th>
+                </tr>
+              </thead>
+              <tbody id="dash-low-stock"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-bold text-slate-900">Recent Orders</h2>
+            <a href="orders.html" class="text-xs font-semibold text-indigo-600 hover:underline">View All &rarr;</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="text-xs uppercase text-slate-400 border-b border-slate-200">
+                  <th class="pb-2 pr-3">Order #</th>
+                  <th class="pb-2 pr-3">Customer</th>
+                  <th class="pb-2 pr-3">Status</th>
+                  <th class="pb-2 text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody id="dash-recent-orders"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports: Category Revenue & Top Products -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900 mb-4">Revenue by Category</h2>
+          <div id="dash-category-report"></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900 mb-4">Top-Selling Products</h2>
+          <div id="dash-top-products"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

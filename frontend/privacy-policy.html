@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | NovaMart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <article class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 space-y-6 text-sm text-slate-600 leading-relaxed">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Legal</p>
+        <h1 class="text-3xl font-extrabold text-slate-900 mt-1">Privacy Policy</h1>
+        <p class="text-xs text-slate-400 mt-1">Last updated: December 2026</p>
+      </div>
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">1. Information We Collect</h2>
+        <p>We collect account details (name, email, phone), saved shipping addresses, order history, and browser cart session identifiers solely to fulfill orders and personalize your storefront experience.</p>
+      </section>
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">2. Data Security</h2>
+        <p>Passwords are never stored in plain text and are cryptographically hashed using bcrypt. API sessions are secured using signed JWT tokens and parameterized PostgreSQL queries.</p>
+      </section>
+      <section class="space-y-2">
+        <h2 class="text-base font-bold text-slate-900">3. Third-Party Sharing</h2>
+        <p>We never sell personal information. Shipping details are shared strictly with delivery carriers and payment processors required to complete your order.</p>
+      </section>
+    </article>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", () => window.NovaUI.initStorefrontShell("privacy"));</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Products &amp; Inventory — NovaMart Seller</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div id="seller-mobile-bar"></div>
+  <div class="min-h-screen flex">
+    <aside id="seller-sidebar" class="hidden lg:flex lg:flex-col w-64 bg-slate-950 text-white shrink-0"></aside>
+    <main id="seller-products-root" class="flex-1 p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-8">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Products &amp; Inventory</h1>
+        <p class="text-sm text-slate-500 mt-1">Create listings under approved global categories, manage stock levels, and audit inventory movements.</p>
+      </div>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="font-bold text-slate-900 mb-4">Add New Product</h2>
+        <form id="sp-create-form" class="grid sm:grid-cols-3 gap-3">
+          <input type="text" id="sp-name" placeholder="Product Name *" required class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input type="text" id="sp-sku" placeholder="Unique SKU *" required class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <select id="sp-category" required class="px-3 py-2 rounded-xl border border-slate-200 text-sm"></select>
+          <input type="number" id="sp-price" step="0.01" min="0" placeholder="Price ($) *" required class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input type="number" id="sp-stock" min="0" value="10" placeholder="Initial Stock *" required class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <select id="sp-delivery-mode" class="px-3 py-2 rounded-xl border border-slate-200 text-sm">
+            <option value="platform">Platform Delivery</option>
+            <option value="seller">Seller Delivery</option>
+            <option value="hybrid">Hybrid</option>
+          </select>
+          <input type="text" id="sp-desc" placeholder="Short description" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Submit for Approval</button>
+        </form>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100"><h2 class="font-bold text-slate-900">My Catalog</h2></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="px-5 py-3">Product</th>
+                <th class="px-5 py-3">SKU</th>
+                <th class="px-5 py-3">Price</th>
+                <th class="px-5 py-3">Available Stock</th>
+                <th class="px-5 py-3">Approval</th>
+              </tr>
+            </thead>
+            <tbody id="sp-list-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/seller.js"></script>
+</body>
+</html>

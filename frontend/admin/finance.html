@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COD &amp; Marketplace Finance — NovaMart Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 admin-auth-pending">
+  <div id="admin-mobile-bar"></div>
+  <div class="min-h-screen flex">
+    <aside id="admin-sidebar" class="hidden lg:flex lg:flex-col w-64 bg-slate-950 text-white shrink-0"></aside>
+    <main id="admin-finance-root" class="flex-1 p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-8">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">COD Monitoring, Reconciliation &amp; Settlements</h1>
+        <p class="text-sm text-slate-500 mt-1">Verify cash handovers, reconcile COD collections to the append-only seller ledger, manage commissions, and disburse payouts.</p>
+      </div>
+
+      <div id="adm-fin-kpis" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100"><h2 class="font-bold text-slate-900">COD Collection Records</h2></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="px-5 py-3">ID / Seller Order</th>
+                <th class="px-5 py-3">Expected COD</th>
+                <th class="px-5 py-3">Collected</th>
+                <th class="px-5 py-3">Variance</th>
+                <th class="px-5 py-3">Status</th>
+                <th class="px-5 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adm-cod-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h2 class="font-bold text-slate-900">Commission Rules</h2>
+          <form id="adm-comm-form" class="grid sm:grid-cols-3 gap-2">
+            <input type="text" id="comm-name" placeholder="Rule Name" required class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input type="number" id="comm-rate" step="0.5" min="0" max="100" placeholder="Rate %" required class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Add Global Rule</button>
+          </form>
+          <div id="adm-comm-list" class="space-y-2 text-sm"></div>
+        </section>
+
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h2 class="font-bold text-slate-900">Seller Settlements &amp; Payouts</h2>
+          <form id="adm-settle-form" class="flex gap-2">
+            <select id="settle-seller-id" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm"></select>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">Generate Batch</button>
+          </form>
+          <div id="adm-settle-list" class="space-y-2 text-sm"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-marketplace.js"></script>
+</body>
+</html>

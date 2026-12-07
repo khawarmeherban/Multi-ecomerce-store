@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Staff — NovaMart Seller</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div id="seller-mobile-bar"></div>
+  <div class="min-h-screen flex">
+    <aside id="seller-sidebar" class="hidden lg:flex lg:flex-col w-64 bg-slate-950 text-white shrink-0"></aside>
+    <main id="seller-staff-root" class="flex-1 p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-8">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Store Staff Management</h1>
+        <p class="text-sm text-slate-500 mt-1">Delegate catalog, fulfillment, or finance operations to trusted team members.</p>
+      </div>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="font-bold text-slate-900 mb-4">Add Staff Member</h2>
+        <form id="ss-add-form" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <input type="text" id="ss-name" placeholder="Full Name *" required class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input type="email" id="ss-email" placeholder="Email *" required class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input type="password" id="ss-pass" placeholder="Password (8+) *" minlength="8" required class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <select id="ss-role" class="px-3 py-2 rounded-xl border border-slate-200 text-sm">
+            <option value="manager">Manager</option>
+            <option value="catalog">Catalog</option>
+            <option value="fulfillment">Fulfillment</option>
+            <option value="finance">Finance</option>
+          </select>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Add Staff</button>
+        </form>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+            <tr>
+              <th class="px-5 py-3">Name</th>
+              <th class="px-5 py-3">Email</th>
+              <th class="px-5 py-3">Role</th>
+              <th class="px-5 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="ss-list-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/seller.js"></script>
+</body>
+</html>

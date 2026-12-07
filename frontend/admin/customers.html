@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customers | NovaMart Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="min-h-screen bg-slate-50 flex admin-auth-pending">
+  <aside id="admin-sidebar" class="hidden lg:flex w-64 bg-slate-950 text-white flex-col shrink-0 min-h-screen sticky top-0 h-screen"></aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <div id="admin-mobile-bar"></div>
+
+    <main id="admin-customers-root" class="flex-1 p-5 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Customer Management</h1>
+        <p class="text-sm text-slate-500 mt-1">View customer accounts, lifetime order spend, order history, and account status.</p>
+      </div>
+
+      <div class="flex gap-3 max-w-md">
+        <input type="search" id="adm-cust-search" placeholder="Search by name or email..." class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm" />
+        <button type="button" id="adm-cust-search-btn" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">Search</button>
+      </div>
+
+      <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="py-3 px-4">Customer</th>
+                <th class="py-3 px-4">Email</th>
+                <th class="py-3 px-4">Orders</th>
+                <th class="py-3 px-4">Lifetime Spend</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-customers-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Customer Order History Modal -->
+  <div id="cust-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 id="cust-modal-name" class="text-lg font-bold text-slate-900">Customer Orders</h2>
+        <button type="button" id="cust-modal-close" class="text-2xl text-slate-400 hover:text-slate-700">&times;</button>
+      </div>
+      <div id="cust-modal-orders"></div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

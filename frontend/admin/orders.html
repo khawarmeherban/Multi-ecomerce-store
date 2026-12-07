@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders Management | NovaMart Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="min-h-screen bg-slate-50 flex admin-auth-pending">
+  <aside id="admin-sidebar" class="hidden lg:flex w-64 bg-slate-950 text-white flex-col shrink-0 min-h-screen sticky top-0 h-screen"></aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <div id="admin-mobile-bar"></div>
+
+    <main id="admin-orders-root" class="flex-1 p-5 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Order Management</h1>
+        <p class="text-sm text-slate-500 mt-1">Inspect customer orders, assign tracking numbers, update delivery status, or cancel orders.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <select id="adm-order-status-filter" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="processing">Processing</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <input type="search" id="adm-order-search" placeholder="Search order #, customer name or email..." class="flex-1 min-w-[220px] max-w-sm px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm" />
+        <button type="button" id="adm-order-filter-btn" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">Filter</button>
+      </div>
+
+      <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="py-3 px-4">Order #</th>
+                <th class="py-3 px-4">Customer</th>
+                <th class="py-3 px-4">Date</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">Payment</th>
+                <th class="py-3 px-4">Total</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adm-orders-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Order Detail & Status Modal -->
+  <div id="order-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 id="ord-modal-title" class="text-xl font-bold text-slate-900">Order Details</h2>
+        <button type="button" id="order-modal-close" class="text-2xl text-slate-400 hover:text-slate-700">&times;</button>
+      </div>
+
+      <div id="ord-modal-customer" class="text-xs text-slate-600 bg-slate-50 rounded-xl p-4 space-y-1"></div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Line Items</h3>
+        <div id="ord-modal-items"></div>
+      </div>
+
+      <form id="ord-update-form" class="space-y-4 pt-3 border-t border-slate-200">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Order Status</label>
+            <select id="ord-status-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="processing">Processing</option>
+              <option value="shipped">Shipped</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled (Restores Stock)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Status</label>
+            <select id="ord-pay-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="pending">Pending</option>
+              <option value="paid">Paid</option>
+              <option value="failed">Failed</option>
+              <option value="refunded">Refunded</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Tracking Number</label>
+          <input type="text" id="ord-tracking-input" placeholder="e.g. TRK-1049283" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Save Status Update</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

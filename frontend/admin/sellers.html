@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sellers &amp; Approvals — NovaMart Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 admin-auth-pending">
+  <div id="admin-mobile-bar"></div>
+  <div class="min-h-screen flex">
+    <aside id="admin-sidebar" class="hidden lg:flex lg:flex-col w-64 bg-slate-950 text-white shrink-0"></aside>
+    <main id="admin-sellers-root" class="flex-1 p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Sellers &amp; Product Approvals</h1>
+          <p class="text-sm text-slate-500 mt-1">Verify vendor applications, suspend non-compliant accounts, and approve marketplace listings.</p>
+        </div>
+        <select id="adm-seller-filter" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+          <option value="">All Seller Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="under_review">Under Review</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+          <option value="suspended">Suspended</option>
+        </select>
+      </div>
+
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+          <h2 class="font-bold text-slate-900">Registered Sellers</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="px-5 py-3">Business &amp; Store</th>
+                <th class="px-5 py-3">Contact</th>
+                <th class="px-5 py-3">Delivery Mode</th>
+                <th class="px-5 py-3">Status</th>
+                <th class="px-5 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-sellers-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100">
+          <h2 class="font-bold text-slate-900">Pending Product Approvals</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="px-5 py-3">Product</th>
+                <th class="px-5 py-3">Store</th>
+                <th class="px-5 py-3">Price</th>
+                <th class="px-5 py-3">Status</th>
+                <th class="px-5 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-pending-products-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-marketplace.js"></script>
+</body>
+</html>

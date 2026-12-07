@@ -1,0 +1,852 @@
+/* NovaMart Storefront Custom Styles, Design Tokens & Animations */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --brand-primary: #4f46e5;
+  --brand-primary-dark: #4338ca;
+  --brand-ink: #0f172a;
+  --brand-muted: #64748b;
+  --surface-bg: #f8fafc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--surface-bg);
+  color: var(--brand-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Skeleton loading shimmer */
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Toast animations */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Shared notifications and connection recovery UI */
+.admin-auth-pending #admin-sidebar,
+.admin-auth-pending #admin-mobile-bar,
+.admin-auth-pending main {
+  visibility: hidden;
+}
+
+.nm-toast-container {
+  position: fixed;
+  z-index: 100;
+  top: calc(5.5rem + env(safe-area-inset-top, 0px));
+  right: max(1.25rem, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: min(24rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.nm-toast {
+  --toast-accent: #475569;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 1.5rem;
+  align-items: start;
+  gap: 0.75rem;
+  overflow: hidden;
+  padding: 1rem 1rem 1.1rem;
+  color: #172033;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  box-shadow: 0 16px 42px -20px rgb(15 23 42 / 35%), 0 3px 12px -5px rgb(15 23 42 / 14%);
+  pointer-events: auto;
+  animation: nmToastIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nm-toast-success { --toast-accent: #16835d; }
+.nm-toast-error { --toast-accent: #c2414b; }
+.nm-toast-warning { --toast-accent: #b7791f; }
+.nm-toast-info { --toast-accent: #4169a8; }
+.nm-toast-loading { --toast-accent: #64748b; }
+
+.nm-toast-icon {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  color: var(--toast-accent);
+}
+
+.nm-toast-icon svg,
+.nm-toast-close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.nm-toast-message {
+  padding-top: 0.12rem;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.nm-toast-close {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  color: #94a3b8;
+  border-radius: 0.5rem;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.nm-toast-close:hover,
+.nm-toast-close:focus-visible {
+  color: #334155;
+  background: #f1f5f9;
+  outline: none;
+}
+
+.nm-toast-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.nm-toast-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--toast-accent);
+  transform-origin: left center;
+  animation: nmToastProgress var(--toast-duration, 4s) linear both;
+}
+
+.nm-toast-progress-indeterminate {
+  width: 38%;
+  animation: nmToastIndeterminate 1.1s ease-in-out infinite;
+}
+
+.nm-toast-paused .nm-toast-progress {
+  animation-play-state: paused;
+}
+
+.nm-toast-leave {
+  animation: nmToastOut 180ms ease-in both;
+}
+
+.nm-toast-spinner {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 42;
+  stroke-dashoffset: 12;
+  animation: nmToastSpin 0.9s linear infinite;
+}
+
+.nm-connection-status {
+  position: fixed;
+  z-index: 90;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  left: max(1.25rem, env(safe-area-inset-left, 0px));
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: min(29rem, calc(100vw - 2.5rem));
+  padding: 1rem;
+  color: #263248;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  box-shadow: 0 16px 42px -20px rgb(15 23 42 / 32%), 0 3px 12px -5px rgb(15 23 42 / 12%);
+  animation: nmToastIn 220ms ease-out both;
+}
+
+.nm-connection-status[hidden] { display: none; }
+.nm-connection-status[data-state="reconnecting"] { border-color: #f3d9a7; }
+.nm-connection-status[data-state="unavailable"] { border-color: #f2d5b3; }
+.nm-connection-status[data-state="offline"] { border-color: #e2e8f0; }
+
+.nm-connection-indicator {
+  flex: 0 0 auto;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid #d5a547;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: nmToastSpin 850ms linear infinite;
+}
+
+.nm-connection-copy { min-width: 0; flex: 1; }
+.nm-connection-title { margin: 0; color: #172033; font-size: 0.875rem; font-weight: 700; line-height: 1.35; }
+.nm-connection-message { margin: 0.25rem 0 0; color: #64748b; font-size: 0.75rem; line-height: 1.5; }
+
+.nm-connection-retry {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.75rem;
+  color: #334155;
+  background: #f1f5f9;
+  border-radius: 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+
+.nm-connection-retry:hover:not(:disabled) { color: #1e293b; background: #e2e8f0; }
+.nm-connection-retry:disabled { cursor: not-allowed; opacity: 0.58; }
+
+.nm-error-state {
+  display: flex;
+  min-height: 13rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+}
+
+.nm-error-state-icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.85rem;
+  place-items: center;
+  color: #64748b;
+  background: #f1f5f9;
+  border-radius: 50%;
+}
+
+.nm-error-state-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.nm-error-state h3 { margin: 0; color: #1e293b; font-size: 1rem; font-weight: 700; }
+.nm-error-state p { max-width: 34rem; margin: 0.4rem 0 1rem; color: #64748b; font-size: 0.875rem; line-height: 1.55; }
+.nm-error-state button {
+  padding: 0.65rem 1rem;
+  color: #fff;
+  background: #4f46e5;
+  border-radius: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 160ms ease;
+}
+.nm-error-state button:hover { background: #4338ca; }
+
+@keyframes nmToastIn {
+  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.99); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes nmToastOut {
+  to { opacity: 0; transform: translate3d(0, -5px, 0) scale(0.99); }
+}
+
+@keyframes nmToastProgress { to { transform: scaleX(0); } }
+@keyframes nmToastIndeterminate {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(360%); }
+}
+@keyframes nmToastSpin { to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .nm-toast-container {
+    top: auto;
+    right: auto;
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    width: min(26rem, calc(100vw - 1.5rem));
+    transform: translateX(-50%);
+  }
+
+  .nm-connection-status {
+    top: calc(4.5rem + env(safe-area-inset-top, 0px));
+    right: 0.75rem;
+    bottom: auto;
+    left: 0.75rem;
+    width: auto;
+    padding: 0.85rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .nm-toast,
+  .nm-connection-status {
+    color: #e2e8f0;
+    background: #182131;
+    border-color: #344155;
+    box-shadow: 0 18px 45px -20px rgb(0 0 0 / 75%);
+  }
+
+  .nm-toast-message,
+  .nm-connection-title { color: #f1f5f9; }
+  .nm-connection-message { color: #a7b3c5; }
+  .nm-toast-close { color: #94a3b8; }
+  .nm-toast-close:hover,
+  .nm-toast-close:focus-visible,
+  .nm-connection-retry { color: #dbe4f0; background: #28364a; }
+  .nm-connection-retry:hover:not(:disabled) { color: #fff; background: #34445a; }
+  .nm-error-state { background: #182131; border-color: #344155; }
+  .nm-error-state h3 { color: #f1f5f9; }
+  .nm-error-state p { color: #a7b3c5; }
+  .nm-error-state-icon { color: #a7b3c5; background: #28364a; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nm-toast,
+  .nm-toast-leave,
+  .nm-toast-progress,
+  .nm-toast-spinner,
+  .nm-connection-status,
+  .nm-connection-indicator {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hero floating ambient orb & card animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cart badge pop feedback */
+@keyframes badgePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.38); }
+  100% { transform: scale(1); }
+}
+
+.badge-pop {
+  animation: badgePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Premium product card hover glow */
+.nm-card {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.nm-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -12px rgba(15, 23, 42, 0.12), 0 8px 16px -8px rgba(79, 70, 229, 0.12);
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.nm-btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Line clamp helper */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow, .skeleton, .toast-enter, .badge-pop {
+    animation: none !important;
+  }
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
+   NovaMart Admin Dashboard — Premium Motion, Micro-Interactions & Visual FX
+   GPU-friendly (transform, opacity), zero external dependencies
+   ========================================================================= */
+
+:root {
+  --nm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nm-ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --nm-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  --nm-shadow-card-hover: 0 12px 28px -10px rgba(15, 23, 42, 0.12), 0 4px 12px -6px rgba(79, 70, 229, 0.12);
+  --nm-shadow-modal: 0 24px 56px -16px rgba(15, 23, 42, 0.28), 0 8px 20px -8px rgba(15, 23, 42, 0.14);
+}
+
+/* 1. Sidebar & Navigation Animations */
+#admin-sidebar {
+  transition: width 260ms var(--nm-ease-out);
+  will-change: width;
+}
+
+#admin-sidebar.nm-sidebar-collapsed {
+  width: 4.75rem !important;
+}
+
+#admin-sidebar .nm-sidebar-label {
+  transition: opacity 180ms var(--nm-ease-std), max-width 220ms var(--nm-ease-out);
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 180px;
+}
+
+#admin-sidebar.nm-sidebar-collapsed .nm-sidebar-label,
+#admin-sidebar.nm-sidebar-collapsed .nm-sidebar-section-title,
+#admin-sidebar.nm-sidebar-collapsed .nm-nav-chevron,
+#admin-sidebar.nm-sidebar-collapsed .nm-user-meta {
+  opacity: 0;
+  max-width: 0;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+}
+
+#admin-sidebar.nm-sidebar-collapsed .nm-nav-item {
+  justify-content: center;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+#admin-sidebar.nm-sidebar-collapsed .nm-sidebar-collapse-icon {
+  transform: rotate(180deg);
+}
+
+.nm-sidebar-collapse-icon {
+  transition: transform 240ms var(--nm-ease-out);
+}
+
+.nm-nav-item {
+  position: relative;
+  transition: background-color 170ms var(--nm-ease-std), color 170ms var(--nm-ease-std), transform 170ms var(--nm-ease-out);
+}
+
+.nm-nav-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: #818cf8;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 220ms var(--nm-ease-out), opacity 180ms ease;
+}
+
+.nm-nav-item.is-active {
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.92), rgba(99, 102, 241, 0.82));
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(79, 70, 229, 0.55);
+}
+
+.nm-nav-item.is-active::before {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+.nm-nav-item:not(.is-active):hover {
+  background: rgba(148, 163, 184, 0.12);
+  color: #ffffff;
+}
+
+.nm-nav-item svg {
+  transition: transform 180ms var(--nm-ease-out), color 180ms ease;
+}
+
+.nm-nav-item:hover svg {
+  transform: translateX(2px);
+}
+
+/* Smooth accordion submenu */
+.nm-nav-group-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 240ms var(--nm-ease-out), opacity 200ms ease;
+  opacity: 1;
+}
+
+.nm-nav-group-body.is-collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.nm-nav-group-inner {
+  overflow: hidden;
+}
+
+.nm-nav-chevron {
+  transition: transform 220ms var(--nm-ease-out);
+}
+
+.nm-nav-group-btn[aria-expanded="false"] .nm-nav-chevron {
+  transform: rotate(-90deg);
+}
+
+/* Mobile Slide-in Drawer & Backdrop */
+.nm-mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--nm-ease-std);
+}
+
+.nm-mobile-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nm-mobile-drawer-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 61;
+  width: min(17.5rem, 84vw);
+  background: #020617;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(-100%, 0, 0);
+  transition: transform 260ms var(--nm-ease-out);
+  box-shadow: 12px 0 36px -8px rgba(2, 6, 23, 0.55);
+}
+
+.nm-mobile-drawer-panel.is-open {
+  transform: translate3d(0, 0, 0);
+}
+
+/* 2. Page Content Entrance & KPI Cards */
+@keyframes nmPageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nm-admin-page-enter {
+  animation: nmPageEnter 280ms var(--nm-ease-out) both;
+}
+
+.nm-kpi-card {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--nm-shadow-card);
+  transition: transform 220ms var(--nm-ease-out), box-shadow 220ms var(--nm-ease-out), border-color 220ms ease;
+}
+
+.nm-kpi-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #4f46e5, #818cf8);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transform-origin: left center;
+  transition: opacity 220ms ease, transform 260ms var(--nm-ease-out);
+}
+
+.nm-kpi-card:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: var(--nm-shadow-card-hover);
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.nm-kpi-card:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.nm-kpi-featured {
+  background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
+.nm-surface-card {
+  box-shadow: var(--nm-shadow-card);
+  transition: box-shadow 220ms var(--nm-ease-out), border-color 220ms ease;
+}
+
+.nm-surface-card:hover {
+  box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.1);
+}
+
+/* 3. Buttons, Loading Spinners & Form Controls */
+.nm-admin-main button:not(.nm-raw-btn),
+.nm-btn {
+  transition: background-color 160ms var(--nm-ease-std), color 160ms var(--nm-ease-std), border-color 160ms ease, box-shadow 180ms ease, transform 130ms var(--nm-ease-out), opacity 160ms ease;
+}
+
+.nm-admin-main button:not(:disabled):not(.nm-raw-btn):hover,
+.nm-btn:not(:disabled):hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.nm-admin-main button:not(:disabled):not(.nm-raw-btn):active,
+.nm-btn:not(:disabled):active {
+  transform: scale(0.975);
+}
+
+.nm-admin-main button:focus-visible,
+.nm-admin-main input:focus-visible,
+.nm-admin-main select:focus-visible,
+.nm-admin-main textarea:focus-visible {
+  outline: 2px solid rgba(79, 70, 229, 0.45);
+  outline-offset: 2px;
+}
+
+.nm-admin-main input,
+.nm-admin-main select,
+.nm-admin-main textarea {
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.nm-btn-spinner {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -2px;
+  margin-right: 0.4rem;
+  animation: nmToastSpin 650ms linear infinite;
+}
+
+/* 4. Tables, Row Hover, Updated Flash & Pagination Transitions */
+.nm-admin-main tbody tr {
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.nm-admin-main tbody tr:hover {
+  background-color: rgba(241, 245, 249, 0.72);
+}
+
+.nm-admin-main tbody tr.is-selected {
+  background-color: rgba(238, 242, 255, 0.75);
+  box-shadow: inset 3px 0 0 #4f46e5;
+}
+
+@keyframes nmRowFlash {
+  0% { background-color: rgba(16, 185, 129, 0.22); }
+  100% { background-color: transparent; }
+}
+
+.nm-row-updated {
+  animation: nmRowFlash 1.2s var(--nm-ease-out);
+}
+
+@keyframes nmFadeSwap {
+  from { opacity: 0.35; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.nm-fade-swap {
+  animation: nmFadeSwap 200ms var(--nm-ease-out);
+}
+
+/* 5. Charts & Tooltips */
+@keyframes nmBarGrow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.nm-chart-bar-wrap {
+  position: relative;
+}
+
+.nm-chart-bar {
+  transform-origin: bottom center;
+  animation: nmBarGrow 460ms var(--nm-ease-out) both;
+  transition: filter 180ms ease, opacity 180ms ease;
+}
+
+.nm-chart-bar-wrap:hover .nm-chart-bar {
+  filter: brightness(1.1);
+}
+
+.nm-chart-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate3d(-50%, 6px, 0) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  white-space: nowrap;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.65rem;
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.45);
+  transition: opacity 160ms ease, transform 180ms var(--nm-ease-out);
+}
+
+.nm-chart-bar-wrap:hover .nm-chart-tooltip,
+.nm-chart-bar-wrap:focus-within .nm-chart-tooltip {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+@keyframes nmProgressGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.nm-progress-fill {
+  transform-origin: left center;
+  animation: nmProgressGrow 520ms var(--nm-ease-out) both;
+}
+
+/* 6. Modals, Drawers & Confirmation Dialogs */
+@keyframes nmModalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes nmModalPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.nm-modal-backdrop {
+  backdrop-filter: blur(4px);
+  animation: nmModalBackdropIn 180ms ease-out both;
+}
+
+.nm-modal-panel {
+  box-shadow: var(--nm-shadow-modal);
+  animation: nmModalPanelIn 220ms var(--nm-ease-out) both;
+}
+
+@keyframes nmDrawerRightIn {
+  from { transform: translate3d(100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.nm-drawer-right {
+  animation: nmDrawerRightIn 260ms var(--nm-ease-out) both;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  #admin-sidebar,
+  #admin-sidebar .nm-sidebar-label,
+  .nm-nav-item,
+  .nm-nav-item::before,
+  .nm-nav-group-body,
+  .nm-mobile-drawer-backdrop,
+  .nm-mobile-drawer-panel,
+  .nm-kpi-card,
+  .nm-kpi-card::after,
+  .nm-chart-tooltip,
+  .nm-admin-main button,
+  .nm-admin-main tbody tr {
+    transition: none !important;
+  }
+
+  .nm-admin-page-enter,
+  .nm-row-updated,
+  .nm-fade-swap,
+  .nm-chart-bar,
+  .nm-progress-fill,
+  .nm-modal-backdrop,
+  .nm-modal-panel,
+  .nm-drawer-right,
+  .nm-btn-spinner {
+    animation: none !important;
+  }
+}

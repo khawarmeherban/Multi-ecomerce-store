@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Wishlist | NovaMart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <h1 class="text-3xl font-extrabold text-slate-900 mb-8">Saved Wishlist</h1>
+
+    <div id="wl-auth-prompt" class="hidden bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-lg mx-auto">
+      <h2 class="text-xl font-bold text-slate-900">Sign in to view your wishlist</h2>
+      <p class="text-sm text-slate-500 mt-1 mb-6">Save your favorite products across devices and move them to your cart anytime.</p>
+      <a href="login.html?next=wishlist.html" class="inline-flex px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition">Sign In</a>
+    </div>
+
+    <div id="wl-empty-state" class="hidden bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-lg mx-auto">
+      <h2 class="text-xl font-bold text-slate-900">Your wishlist is empty</h2>
+      <p class="text-sm text-slate-500 mt-1 mb-6">Tap the heart icon on any product to save it here.</p>
+      <a href="shop.html" class="inline-flex px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition">Explore Products</a>
+    </div>
+    <div id="wl-error-state" class="hidden max-w-2xl mx-auto"></div>
+
+    <div id="wl-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/wishlist.js"></script>
+</body>
+</html>

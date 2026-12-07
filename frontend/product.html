@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details | NovaMart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div id="pd-error-box" class="hidden mb-6"></div>
+
+    <div id="pd-content-wrapper" class="hidden space-y-14">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
+        <a href="index.html" class="hover:text-indigo-600">Home</a>
+        <span>/</span>
+        <a id="pd-breadcrumb-cat" href="shop.html" class="hover:text-indigo-600">Category</a>
+        <span>/</span>
+        <span id="pd-breadcrumb-name" class="text-slate-900 font-medium truncate">Product</span>
+      </nav>
+
+      <!-- Product Hero -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Gallery -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="aspect-square rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-sm">
+            <img id="pd-main-image" src="" alt="" class="w-full h-full object-cover" />
+          </div>
+          <div id="pd-thumbnails" class="grid grid-cols-5 gap-3"></div>
+        </div>
+
+        <!-- Purchase Panel -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <p id="pd-brand" class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1"></p>
+            <h1 id="pd-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight"></h1>
+            <div class="flex flex-wrap items-center gap-3 mt-3">
+              <div id="pd-rating-stars"></div>
+              <span id="pd-rating-text" class="text-sm text-slate-600"></span>
+              <span class="text-slate-300">|</span>
+              <span class="text-xs text-slate-500">SKU: <strong id="pd-sku" class="text-slate-700"></strong></span>
+            </div>
+          </div>
+
+          <div class="flex items-baseline gap-3">
+            <span id="pd-price" class="text-3xl font-extrabold text-slate-900"></span>
+            <span id="pd-original-price" class="hidden text-lg text-slate-400 line-through"></span>
+          </div>
+
+          <div>
+            <span id="pd-stock-badge"></span>
+          </div>
+
+          <p id="pd-short-desc" class="text-sm sm:text-base text-slate-600 leading-relaxed"></p>
+
+          <!-- Variants -->
+          <div id="pd-variants-section" class="hidden space-y-2.5 pt-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">Select Option / Variant</label>
+            <div id="pd-variants-list" class="flex flex-wrap gap-2.5"></div>
+          </div>
+
+          <!-- Quantity + Actions -->
+          <div class="pt-3 space-y-4">
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="inline-flex items-center border border-slate-200 rounded-xl bg-white">
+                <button type="button" id="pd-qty-minus" class="px-3.5 py-2.5 text-slate-600 hover:text-slate-900 font-bold">&minus;</button>
+                <input type="number" id="pd-qty-input" value="1" min="1" max="99" class="w-12 text-center text-sm font-bold text-slate-900 outline-none" />
+                <button type="button" id="pd-qty-plus" class="px-3.5 py-2.5 text-slate-600 hover:text-slate-900 font-bold">+</button>
+              </div>
+
+              <a id="pd-admin-manage" href="admin/products.html" class="hidden flex-1 min-w-[180px] text-center py-3.5 px-6 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-sm transition">Manage Product</a>
+              <button type="button" id="pd-add-cart-btn" class="flex-1 min-w-[180px] py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-lg shadow-indigo-600/20 transition disabled:bg-slate-300 disabled:shadow-none">
+                Add to Cart
+              </button>
+
+              <button type="button" id="pd-wishlist-btn" class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-rose-300 hover:text-rose-600 text-slate-700 transition" title="Add to Wishlist">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-100/80 rounded-2xl p-4 text-xs text-slate-600 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><strong class="text-slate-900">Cash on Delivery</strong> available nationwide</div>
+            <div><strong class="text-slate-900">Free standard delivery</strong> over $100</div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 mb-2">Product Details</h2>
+            <p id="pd-description" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Reviews -->
+      <section class="pt-8 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 h-fit">
+          <h2 class="text-lg font-bold text-slate-900 mb-1">Write a Customer Review</h2>
+          <p class="text-xs text-slate-500 mb-4">Share your experience to help other shoppers.</p>
+          <form id="pd-review-form" class="space-y-4">
+            <div>
+              <label for="pd-review-rating" class="block text-xs font-semibold text-slate-700 mb-1">Rating</label>
+              <select id="pd-review-rating" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-500">
+                <option value="5">5 Stars — Excellent</option>
+                <option value="4">4 Stars — Very Good</option>
+                <option value="3">3 Stars — Average</option>
+                <option value="2">2 Stars — Fair</option>
+                <option value="1">1 Star — Poor</option>
+              </select>
+            </div>
+            <div>
+              <label for="pd-review-title" class="block text-xs font-semibold text-slate-700 mb-1">Title</label>
+              <input type="text" id="pd-review-title" maxlength="150" placeholder="Summary of your review" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="pd-review-comment" class="block text-xs font-semibold text-slate-700 mb-1">Review</label>
+              <textarea id="pd-review-comment" rows="3" placeholder="What did you like or dislike?" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-500"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-semibold transition">
+              Submit Review
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <h2 class="text-lg font-bold text-slate-900">Customer Reviews</h2>
+          <div id="pd-reviews-list" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- Related Products -->
+      <section id="pd-related-section" class="pt-8 border-t border-slate-200">
+        <h2 class="text-2xl font-extrabold text-slate-900 mb-6">Related Products</h2>
+        <div id="pd-related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

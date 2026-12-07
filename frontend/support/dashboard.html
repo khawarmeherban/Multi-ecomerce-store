@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Desk — NovaMart Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <header class="bg-slate-950 text-white px-6 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-sky-500 text-white font-extrabold flex items-center justify-center">H</div>
+      <div>
+        <span class="font-extrabold text-base block leading-none">NovaMart Support</span>
+        <span class="text-[11px] text-sky-400">Agent Resolution Desk</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 text-xs">
+      <span id="sup-agent-name" class="text-slate-300"></span>
+      <button id="sup-logout-btn" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-semibold">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6 space-y-8">
+    <div class="grid lg:grid-cols-3 gap-6">
+      <section class="lg:col-span-2 space-y-4">
+        <div class="flex items-center justify-between">
+          <h1 class="text-2xl font-extrabold text-slate-900">Support Tickets &amp; Escalations</h1>
+          <select id="sup-filter" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+            <option value="">All Tickets</option>
+            <option value="open">Open</option>
+            <option value="in_progress">In Progress</option>
+            <option value="escalated">Escalated</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+        <div id="sup-tickets-list" class="space-y-4"></div>
+      </section>
+
+      <aside class="space-y-6">
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h2 class="font-bold text-slate-900">Order &amp; Sub-Order Lookup</h2>
+          <form id="sup-lookup-form" class="flex gap-2">
+            <input type="text" id="sup-order-num" placeholder="NM-2026..." required class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Lookup</button>
+          </form>
+          <div id="sup-order-result" class="text-xs text-slate-600"></div>
+        </section>
+
+        <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h2 class="font-bold text-slate-900">Buyer Return Requests</h2>
+          <div id="sup-returns-list" class="space-y-2 text-xs"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/support.js"></script>
+</body>
+</html>

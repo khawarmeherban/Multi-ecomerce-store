@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coupons | NovaMart Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="min-h-screen bg-slate-50 flex admin-auth-pending">
+  <aside id="admin-sidebar" class="hidden lg:flex w-64 bg-slate-950 text-white flex-col shrink-0 min-h-screen sticky top-0 h-screen"></aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <div id="admin-mobile-bar"></div>
+
+    <main id="admin-coupons-root" class="flex-1 p-5 sm:p-8 max-w-7xl w-full mx-auto space-y-8">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Coupon Management</h1>
+        <p class="text-sm text-slate-500 mt-1">Create percentage or fixed promotional discount codes with minimum order rules.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <form id="cpn-form" class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-6 space-y-4 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900">New Coupon Code</h2>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Code *</label>
+            <input type="text" id="cpn-code" required placeholder="SUMMER25" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Description</label>
+            <input type="text" id="cpn-desc" placeholder="25% off summer sale" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Type *</label>
+              <select id="cpn-type" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                <option value="percentage">Percentage (%)</option>
+                <option value="fixed">Fixed ($)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Value *</label>
+              <input type="number" step="0.01" min="0.01" id="cpn-val" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Min Order ($)</label>
+              <input type="number" step="0.01" min="0" id="cpn-min" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Usage Limit</label>
+              <input type="number" min="1" id="cpn-limit" placeholder="Unlimited" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Create Coupon</button>
+        </form>
+
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                <tr>
+                  <th class="py-3 px-4">Code</th>
+                  <th class="py-3 px-4">Discount</th>
+                  <th class="py-3 px-4">Min Order</th>
+                  <th class="py-3 px-4">Usage</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adm-coupons-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

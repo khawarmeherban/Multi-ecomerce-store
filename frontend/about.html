@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | NovaMart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    <section class="bg-slate-950 text-white rounded-3xl p-8 sm:p-12 space-y-4">
+      <p class="text-xs font-bold uppercase tracking-wider text-indigo-400">Our Story</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold">Designed for Everyday Quality Across Every Category</h1>
+      <p class="text-slate-300 text-base leading-relaxed max-w-3xl">
+        NovaMart was founded to simplify online shopping into one reliable destination. Instead of juggling dozens of niche storefronts, we curate high-performing essentials across Electronics, Fashion, Home &amp; Kitchen, Beauty, Sports &amp; Fitness, and Travel Accessories.
+      </p>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-2">
+        <h2 class="font-bold text-slate-900">Real-Time Inventory</h2>
+        <p class="text-sm text-slate-600">Every item and variant shows live stock availability backed by transactional order reservations.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-2">
+        <h2 class="font-bold text-slate-900">Transparent Pricing</h2>
+        <p class="text-sm text-slate-600">No hidden checkout fees. Enjoy automatic free shipping thresholds and verified promotional coupons.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-2">
+        <h2 class="font-bold text-slate-900">Customer-First Support</h2>
+        <p class="text-sm text-slate-600">Flexible Cash on Delivery, clear order tracking, and hassle-free 30-day return protection.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", () => window.NovaUI.initStorefrontShell("about"));</script>
+</body>
+</html>
